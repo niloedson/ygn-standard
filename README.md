@@ -27,6 +27,7 @@ For 25 years, digital Yu-Gi-Oh! has been fragmented:
 
 * **YGN (Yu-Gi-Oh! Game Notation):** Action-based algebraic grammar capturing summons, activations, target selections, and LIFO chain resolution stacks.
 * **YBN (Yu-Gi-Oh! Board Notation):** Snapshot descriptor (FEN equivalent) encoding physical card positions across all 14 field zones in a single line.
+* **RFC 0002 (Combo Block Protocol):** Standardized format for solo combo theory (`@REQ`, `@COMBO`, `@YBN_END`), featuring the Universal Zero-Delimiter LIFO Stack standard and verbatim card names for forum sharing and automated visual GIF generation.
 * **Deck-Scoped Alias Registry:** Maps `.ydk` passcodes to compact `#1..#40` tokens, achieving an **88% to 94% compression ratio** over raw simulator logs.
 
 ---
@@ -38,6 +39,7 @@ The YGN Standard follows an open, community-driven RFC process. See the **[RFC R
 | RFC | Title | Status | Link |
 | :---: | :--- | :---: | :--- |
 | **0001** | Yu-Gi-Oh! Game Notation (YGN) & Board Notation (YBN) Standard | **Proposed / Draft** | [`rfcs/0001-ygn-specification.md`](rfcs/0001-ygn-specification.md) |
+| **0002** | YGN Combo Block Specification & Universal Zero-Delimiter LIFO Stack Protocol | **Proposed / Draft** | [`rfcs/0002-ygn-combo-specification.md`](rfcs/0002-ygn-combo-specification.md) |
 
 ---
 
@@ -111,8 +113,8 @@ print(emitter:get_transcript())
 
 The YGN & YBN specifications are implemented by reference in production tooling across the ecosystem:
 
-* **[`obsidian-ygo-suite`](https://github.com/niloedson/obsidian-ygo-suite) (`ygo-notary`):** Official match notary and algebraic transcriber parsing live simulator logs, constructing `#1..#40` deck alias registries, and recording tournament games in RFC 0001 notation.
-* **[`ygo-sim-core`](https://github.com/niloedson/ygo-sim-core):** High-performance deterministic combo simulation and multi-layer valuation engine implementing bidirectional RFC 0001 YBN board state serialization, xxHash64 canonical hashing, and algebraic YGN path generation.
+* **[`obsidian-ygo-suite`](https://github.com/niloedson/obsidian-ygo-suite) (`ygo-notary`):** Official match notary and algebraic transcriber parsing live simulator logs, constructing `#1..#40` deck alias registries, documenting solo combo blocks (`@REQ`, `@COMBO`, `@YBN_END`), and recording tournament games in RFC 0001 &amp; RFC 0002 notation.
+* **[`ygo-sim-core`](https://github.com/niloedson/ygo-sim-core):** High-performance deterministic combo simulation and multi-layer valuation engine implementing bidirectional RFC 0001 &amp; RFC 0002 YBN board state serialization, xxHash64 canonical hashing, and algebraic YGN path generation.
 
 ---
 
