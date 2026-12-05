@@ -6,6 +6,7 @@
 * **Status:** Proposed / Draft
 * **Type:** Standards Track (Ecosystem Protocol)
 * **Created:** 2026-12-05
+* **Updates:** RFC 0001 (Core YGN Grammar & Notation)
 * **Target Audience:** Simulator Developers (Dueling Book, Project Ignis EDOPro, YGO Omega), Web Platforms (YGOPRODeck, Yu-Gi-Oh! Meta), Theory Crafters, AI Agents (`ygo-notary`, `ygo-sim-core`, `ygo-judge`), and Visual Toolmakers (Canvas/GIF Replay Engines)
 
 ---
@@ -179,7 +180,22 @@ R1: Resolution1
 
 ---
 
-## 5. Prior Art & Alternatives Considered
+## 5. Specification Diff Matrix (Differences from RFC 0001)
+
+RFC 0002 formalizes an evolution of RFC 0001 to resolve specific ergonomics issues when writing and sharing combo theory. Below is the normative diff matrix between both specifications:
+
+| Dimension | RFC 0001 (Core Match Standard) | RFC 0002 (Combo Block & Zero-Delimiter Protocol) | Rationale for Difference |
+| :--- | :--- | :--- | :--- |
+| **Document Target** | Multi-turn, multi-game tournament match transcripts (`[Round "Game 1"]`, `T1..TN`, `@DP..@EP`). | Standalone, single-turn procedural combo lines (`[Combo "..."]`, `@REQ`, `@COMBO`, `@YBN_END`). | Focuses on combo sharing, forum discussion, and visual replay generation. |
+| **Isolated CL1 Syntax** | `[C1: Activation // R1: Resolution]` (Inline with brackets and `//` divider). | `C1: Activation \n R1: Resolution` ($R_1$ placed directly beneath $C_1$ at identical indentation; no brackets, no `//`). | Eliminates syntax noise while preserving vertical rhythm. |
+| **Multi-Link Chain Syntax ($N \ge 2$)** | `[C1: Act1, C2: Act2 // R2: Res2, R1: Res1]` (Single-line bracketed stack). | Nested tab indentation ($C_1 \to C_2 \to C_3$, $R_3 \to R_2 \to R_1$). $R_k$ directly beneath $C_k$ at matching tab depth. No brackets, no `//`. | Eliminates mobile horizontal scrolling fatigue; naturally mirrors the LIFO pushdown execution stack. |
+| **Card Identification** | Mandatory Deck-Scoped Aliases (`#1..#40`, `#e1..#e15`, `#o1..#o40`). | **Verbatim Card Names directly inside brackets `[Card Name]`** (e.g. `[R.B. Funk Dock]`). | Maximizes immediate human visibility for forum sharing; avoids cross-referencing alias registries for short combos. |
+| **Turnaround Operator (`//`)** | Mandatory delimiter separating activations from resolutions. | **Completely Eliminated**. The switch from increasing $C_k$ to reverse $R_k$ and indentation symmetry defines the stack transition. | Simplifies grammar and removes visual clutter. |
+| **Backward Compatibility** | RFC 0001 is the baseline standard. | **100% Backward-Compatible Reader**. Parsers must accept RFC 0001 inline chains as a legacy format, while emitting RFC 0002 zero-delimiter stacks by default. | Zero fragmentation across legacy match archives. |
+
+---
+
+## 6. Prior Art & Alternatives Considered
 
 1. **Inline Bracketed Chains (`[C1: ... // R1: ...]`)**:
    Rejected for multi-link sequences due to excessive horizontal scanning fatigue on mobile forum layouts and Discord chat.
@@ -190,7 +206,7 @@ R1: Resolution1
 
 ---
 
-## 6. Multi-Tool Ecosystem Adoption
+## 7. Multi-Tool Ecosystem Adoption
 
 * **`ygo-notary`**: Official notary skill incorporates RFC 0002 grammar rules as default.
 * **`ygo-sim-core`**: Directly loads `@REQ` and executes `@COMBO` steps to verify mathematical legality and resource valuations ($V(\text{YBN})$).

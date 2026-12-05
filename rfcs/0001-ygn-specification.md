@@ -6,6 +6,7 @@
 * **Status:** Proposed / Draft
 * **Type:** Standards Track (Ecosystem Protocol)
 * **Created:** 2026-10-06
+* **Updated By:** RFC 0002 (Combo Block Protocol & Zero-Delimiter Stacks)
 * **Target Audience:** Simulator Developers (Dueling Book, YGO Omega, Project Ignis EDOPro), Web Platforms (YGOPRODeck, Yu-Gi-Oh! Meta), Tournament Organizers, AI Agents, and Community Toolmakers
 
 ---

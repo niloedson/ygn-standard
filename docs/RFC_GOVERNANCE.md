@@ -173,3 +173,40 @@ git push origin v0.2.0
 # Create the GitHub Release directly from CLI
 gh release create v0.2.0 --title "v0.2.0 - Specification Update" --generate-notes
 ```
+
+---
+
+## 6. RFC Numbering, Evolution & Diff Tracking Rules
+
+To ensure mathematical precision, long-term stability, and prevent ecosystem fragmentation, all changes to YGN and YBN standards must adhere to the following versioning and evolution policies:
+
+### 6.1. When to Increment the RFC Number
+RFC numbers are strictly **sequential 4-digit integers** (`0001`, `0002`, `0003`, etc.).
+* **Increment Required When:**
+  1. **New Document Format or Protocol:** Introducing a new standalone notation schema (e.g. RFC 0002 introducing the `@REQ`, `@COMBO`, `@YBN_END` Combo Block architecture).
+  2. **Syntactic Paradigm Shifts:** Modifying or establishing a new default chain syntax (e.g. moving from bracketed inline chains `[C1: ... // R1: ...]` to universal zero-delimiter nested tab indentation).
+  3. **New Mathematical Primitives:** Adding new state descriptors, zone coordinate systems, or visibility layers that impact parsers.
+* **In-Place Errata Permitted (No Number Increment):**
+  - Minor typo corrections, markdown formatting fixes, clarifying non-normative explanations, or adding additional reference card examples without altering grammar production rules.
+
+### 6.2. The Mandatory Specification Diff Matrix
+Every subsequent RFC that updates, modifies, or complements an existing RFC **must include a dedicated "Specification Diff Matrix" chapter**.
+* The Diff Matrix must explicitly document:
+  - **The Dimension**: Exactly which syntactic or structural element changed.
+  - **Old Standard**: The exact syntax in the previous RFC.
+  - **New Standard**: The exact syntax in the new RFC.
+  - **Technical Rationale**: Why the change was made (e.g. mobile readability, parsing determinism, token reduction).
+  - **Backward Compatibility Guarantee**: How existing parsers and archives handle both formats.
+
+### 6.3. Bidirectional Metadata Cross-Referencing
+Whenever an RFC modifies another standard:
+* The new RFC **must** declare in its metadata header:
+  `* **Updates:** RFC XXXX` (or `* **Supersedes:** RFC XXXX`).
+* The modified/superseded RFC **must** be updated in-place with:
+  `* **Updated By:** RFC YYYY` (or `* **Superseded By:** RFC YYYY`).
+
+### 6.4. The Living Changelog (`CHANGELOG.md`) Mandate
+Every RFC transition to `Accepted` or `Implemented` must immediately append an entry to root `CHANGELOG.md` following [Keep a Changelog](https://keepachangelog.com/) guidelines:
+* Categorized under `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, or `Security`.
+* Explicitly referencing the RFC number and semantic version release.
+
