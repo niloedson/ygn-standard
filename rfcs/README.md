@@ -33,6 +33,7 @@ Proposals advance through a deterministic state machine:
 | RFC # | Title | Status | Target Date / Merged | Spec Chapter | Reference PR |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | **`0001`** | [Yu-Gi-Oh! Game Notation (YGN) & Board Notation (YBN) Standard](0001-ygn-specification.md) | **Proposed / Draft** | 2026-10-06 | Core Spec | Initial |
+| **`0002`** | [YGN Combo Block Specification & Universal Zero-Delimiter LIFO Stack Protocol](0002-ygn-combo-specification.md) | **Proposed / Draft** | 2026-12-05 | Combo Blocks | Initial |
 
 ---
 
@@ -43,6 +44,7 @@ To ensure the ecosystem never fragments, an accepted RFC only transitions to **I
 | RFC # | Title | Spec Status | TypeScript (`src/`) | Python (`python/`) | Lua (`lua/`) | Golden Fixtures |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | `0001` | Core YGN & YBN Algebraic Grammar | Proposed | ✅ Complete | ✅ Complete | ⚠️ Emitter Only | `fixtures/sample_match.ygn` |
+| `0002` | YGN Combo Block Protocol & Zero-Delimiter Stacks | Proposed | ✅ Drafted | ⏳ In-Progress | ⏳ In-Progress | `fixtures/revol_bots_combo.ygn` |
 
 ---
 
